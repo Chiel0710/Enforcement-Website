@@ -1,0 +1,10 @@
+node_modules/
+.env
+temporary screenshots/
+server.log
+
+# One-off reference files used while building the site — not part of the
+# deployed output or the generator itself.
+bpmarineconstruction.com_.png
+Enforcement_Assets.zip
+107828.png
