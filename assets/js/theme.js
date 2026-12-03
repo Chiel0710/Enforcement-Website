@@ -1,104 +1,170 @@
 /**
- * Enforcement: header-glas bij scrollen en subtiele inloop-animatie.
- * Zonder JavaScript blijft alles zichtbaar (geen verborgen inhoud).
+ * Enforcement: effecten van de HTML-site.
+ * - header krijgt schaduw bij scrollen
+ * - woord-voor-woord inloop van de home hero
+ * - doorlopende logoslider
+ * - zachte lichtvlek die de cursor volgt
+ * Zonder JavaScript blijft alle inhoud zichtbaar; de teksten zelf staan in de editor.
  */
 ( function () {
 	var root = document.documentElement;
+	var reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
-	// Pagina zonder navy hero bovenaan: header meteen "solid" tonen.
-	if ( ! document.querySelector( '.ef-hero, .ef-page-hero' ) ) {
-		root.classList.add( 'ef-header-solid' );
-		document.body.style.paddingTop = '5rem';
-	}
-
+	// Header-schaduw
 	var onScroll = function () {
-		root.classList.toggle( 'ef-scrolled', window.scrollY > 40 );
+		root.classList.toggle( 'ef-scrolled', window.scrollY > 8 );
 	};
 	onScroll();
-	window.addEventListener( 'scroll', onScroll, { passive: true } );
+	document.addEventListener( 'scroll', onScroll, { passive: true } );
 
-	// Projectfilter: knoppen linken naar #f-<dimensie>-<slug> (of -alle),
-	// kaarten dragen de klassen ef-f-<dimensie>-<slug>.
-	document.querySelectorAll( '.ef-filter-wrap' ).forEach( function ( wrap ) {
-		var section = wrap.parentElement;
-		var grid = section && section.querySelector( '.ef-filter-grid' );
-		var empty = section && section.querySelector( '.ef-filter-empty' );
-		if ( ! grid ) {
+	// Woord-voor-woord inloop: elk woord krijgt een eigen vertraging.
+	// Geneste opmaak (zoals de groene tekst in de kop) blijft behouden.
+	var wrapWords = function ( el, start, step ) {
+		var delay = start;
+		var walk = function ( node ) {
+			Array.prototype.slice.call( node.childNodes ).forEach( function ( child ) {
+				if ( child.nodeType === 1 ) {
+					walk( child );
+					return;
+				}
+				if ( child.nodeType !== 3 || ! child.textContent.trim() ) {
+					return;
+				}
+				var frag = document.createDocumentFragment();
+				child.textContent.split( /(\s+)/ ).forEach( function ( part ) {
+					if ( ! part ) {
+						return;
+					}
+					if ( /^\s+$/.test( part ) ) {
+						frag.appendChild( document.createTextNode( part ) );
+						return;
+					}
+					var span = document.createElement( 'span' );
+					span.className = 'ef-word';
+					span.style.animationDelay = delay + 'ms';
+					span.textContent = part;
+					frag.appendChild( span );
+					delay += step;
+				} );
+				node.replaceChild( frag, child );
+			} );
+		};
+		walk( el );
+		return delay;
+	};
+
+	var hero = document.querySelector( '.ef-hero' );
+	if ( hero && ! reduceMotion ) {
+		var d = 300;
+		var eyebrow = hero.querySelector( '.ef-eyebrow' );
+		var title = hero.querySelector( 'h1' );
+		var lead = hero.querySelector( '.ef-lead' );
+		var buttons = hero.querySelector( '.wp-block-buttons' );
+		if ( eyebrow ) {
+			d = wrapWords( eyebrow, d, 70 ) + 150;
+		}
+		if ( title ) {
+			d = wrapWords( title, d, 90 ) + 250;
+		}
+		if ( lead ) {
+			d = wrapWords( lead, d, 45 ) + 200;
+		}
+		if ( buttons ) {
+			buttons.classList.add( 'ef-word' );
+			buttons.style.display = 'flex';
+			buttons.style.animationDelay = d + 'ms';
+		}
+	}
+
+	// Logoslider: rij verdubbelen zodat de band naadloos doorloopt.
+	document.querySelectorAll( '.ef-marquee' ).forEach( function ( track ) {
+		if ( track.parentElement.classList.contains( 'ef-marquee-wrap' ) ) {
 			return;
 		}
-		var active = {};
-
-		var apply = function () {
-			var shown = 0;
-			Array.prototype.forEach.call( grid.children, function ( card ) {
-				var match = Object.keys( active ).every( function ( dim ) {
-					return active[ dim ] === 'alle' || card.classList.contains( 'ef-f-' + dim + '-' + active[ dim ] );
-				} );
-				card.classList.toggle( 'ef-filter-hidden', ! match );
-				if ( match ) {
-					shown++;
-				}
+		var wrap = document.createElement( 'div' );
+		wrap.className = 'ef-marquee-wrap alignfull';
+		track.parentNode.insertBefore( wrap, track );
+		wrap.appendChild( track );
+		// Bewegende band: lazy loading zou logo's buiten beeld te laat tonen.
+		track.querySelectorAll( 'img' ).forEach( function ( img ) {
+			img.loading = 'eager';
+		} );
+		Array.prototype.slice.call( track.children ).forEach( function ( item ) {
+			var clone = item.cloneNode( true );
+			clone.setAttribute( 'aria-hidden', 'true' );
+			clone.querySelectorAll( 'img' ).forEach( function ( img ) {
+				img.setAttribute( 'alt', '' );
 			} );
-			if ( empty ) {
-				empty.style.display = shown ? 'none' : 'block';
-			}
-		};
-
-		wrap.querySelectorAll( '.ef-filter-buttons a[href^="#f-"]' ).forEach( function ( link ) {
-			var parts = link.getAttribute( 'href' ).slice( 3 ).split( '-' );
-			var dim = parts.shift();
-			var value = parts.join( '-' );
-			link.setAttribute( 'role', 'button' );
-			if ( link.parentElement.classList.contains( 'is-active' ) ) {
-				active[ dim ] = value;
-				link.setAttribute( 'aria-pressed', 'true' );
-			} else {
-				link.setAttribute( 'aria-pressed', 'false' );
-			}
-			link.addEventListener( 'click', function ( event ) {
-				event.preventDefault();
-				active[ dim ] = value;
-				link.closest( '.ef-filter-buttons' ).querySelectorAll( '.wp-block-button' ).forEach( function ( btn ) {
-					var on = btn === link.parentElement;
-					btn.classList.toggle( 'is-active', on );
-					btn.querySelector( 'a' ).setAttribute( 'aria-pressed', on ? 'true' : 'false' );
-				} );
-				apply();
-			} );
+			track.appendChild( clone );
 		} );
 	} );
 
-	var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
-	if ( reduce || ! ( 'IntersectionObserver' in window ) ) {
+	// Cursor-spotlight: groen op donkere vlakken, navy-blauw op lichte vlakken.
+	if ( reduceMotion || window.matchMedia( '(hover: none), (pointer: coarse)' ).matches ) {
 		return;
 	}
 
-	var items = document.querySelectorAll(
-		'.is-style-card, .is-style-card-outline, .ef-timeline > .wp-block-group, .ef-stats > .wp-block-group, .ef-reveal'
-	);
-	if ( ! items.length ) {
-		return;
-	}
+	var spot = document.createElement( 'div' );
+	spot.id = 'ef-cursor-spotlight';
+	spot.setAttribute( 'aria-hidden', 'true' );
+	document.body.appendChild( spot );
 
-	root.classList.add( 'ef-js' );
+	var GREEN_ON_DARK = 'rgba(124, 179, 36, 0.30)';
+	var BLUE_ON_LIGHT = 'rgba(0, 0, 100, 0.22)';
 
-	var observer = new IntersectionObserver(
-		function ( entries ) {
-			entries.forEach( function ( entry ) {
-				if ( entry.isIntersecting ) {
-					entry.target.classList.add( 'is-visible' );
-					observer.unobserve( entry.target );
-				}
-			} );
+	var colorAt = function ( x, y ) {
+		var stack = document.elementsFromPoint( x, y );
+		for ( var i = 0; i < stack.length; i++ ) {
+			var node = stack[ i ];
+			if ( node === spot ) {
+				continue;
+			}
+			var style = window.getComputedStyle( node );
+			var bg = style.backgroundColor;
+			var hasGradient = style.backgroundImage && style.backgroundImage.indexOf( 'gradient' ) !== -1;
+			if ( hasGradient && node.matches( '.ef-hero, .ef-cta' ) ) {
+				return GREEN_ON_DARK;
+			}
+			var m = bg && bg.match( /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/ );
+			if ( ! m || ( m[ 4 ] !== undefined && parseFloat( m[ 4 ] ) < 0.5 ) ) {
+				continue;
+			}
+			var lum = ( 0.2126 * m[ 1 ] + 0.7152 * m[ 2 ] + 0.0722 * m[ 3 ] ) / 255;
+			return lum < 0.35 ? GREEN_ON_DARK : BLUE_ON_LIGHT;
+		}
+		return null;
+	};
+
+	var raf = null;
+	var lastX = 0;
+	var lastY = 0;
+
+	var update = function () {
+		raf = null;
+		var color = colorAt( lastX, lastY );
+		spot.style.setProperty( '--sx', lastX + 'px' );
+		spot.style.setProperty( '--sy', lastY + 'px' );
+		if ( color ) {
+			spot.style.setProperty( '--spot-color', color );
+			spot.classList.add( 'is-active' );
+		} else {
+			spot.classList.remove( 'is-active' );
+		}
+	};
+
+	window.addEventListener(
+		'mousemove',
+		function ( e ) {
+			lastX = e.clientX;
+			lastY = e.clientY;
+			if ( raf === null ) {
+				raf = window.requestAnimationFrame( update );
+			}
 		},
-		{ rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
+		{ passive: true }
 	);
 
-	items.forEach( function ( el ) {
-		el.classList.add( 'ef-reveal-item' );
-		// Stagger binnen een rij (0.08s, zoals de Next.js-site).
-		var siblings = el.parentElement ? Array.prototype.indexOf.call( el.parentElement.children, el ) : 0;
-		el.style.transitionDelay = Math.min( siblings, 5 ) * 0.08 + 's';
-		observer.observe( el );
+	document.addEventListener( 'mouseleave', function () {
+		spot.classList.remove( 'is-active' );
 	} );
 } )();

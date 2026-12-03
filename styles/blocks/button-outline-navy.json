@@ -3,10 +3,18 @@
 	"version": 3,
 	"title": "Rand navy",
 	"slug": "outline-navy",
-	"blockTypes": [ "core/button" ],
+	"blockTypes": [
+		"core/button"
+	],
 	"styles": {
-		"color": { "background": "transparent", "text": "var:preset|color|navy" },
-		"border": { "color": "rgba(0,0,100,0.3)", "style": "solid", "width": "1px" },
-		"shadow": "none"
+		"color": {
+			"background": "transparent",
+			"text": "var:preset|color|navy"
+		},
+		"border": {
+			"color": "rgba(0,0,100,0.3)",
+			"style": "solid",
+			"width": "2px"
+		}
 	}
 }

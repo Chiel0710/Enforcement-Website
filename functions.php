@@ -16,20 +16,50 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action(
 	'after_setup_theme',
 	static function () {
-		add_editor_style( 'assets/css/theme.css' );
+		add_editor_style( array( 'assets/css/legacy.css', 'assets/css/theme.css' ) );
 		add_post_type_support( 'page', 'excerpt' );
 	}
 );
+
+/**
+ * Is deze pagina al omgebouwd naar de vormgeving van de HTML-site?
+ * Zo niet, dan worden de tijdelijke stijlen van de vorige vormgeving geladen.
+ * Pagina's worden hier toegevoegd naarmate ze zijn omgebouwd.
+ */
+function enforcement_is_rebuilt_page() {
+	return is_front_page();
+}
 
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		$version = wp_get_theme()->get( 'Version' );
+		$deps    = array();
+
+		if ( ! enforcement_is_rebuilt_page() ) {
+			wp_enqueue_style(
+				'enforcement-legacy',
+				get_theme_file_uri( 'assets/css/legacy.css' ),
+				array(),
+				$version
+			);
+			wp_enqueue_script(
+				'enforcement-legacy',
+				get_theme_file_uri( 'assets/js/legacy.js' ),
+				array(),
+				$version,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+			$deps[] = 'enforcement-legacy';
+		}
 
 		wp_enqueue_style(
 			'enforcement-theme',
 			get_theme_file_uri( 'assets/css/theme.css' ),
-			array(),
+			$deps,
 			$version
 		);
 

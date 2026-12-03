@@ -3,10 +3,18 @@
 	"version": 3,
 	"title": "Rand wit (op navy)",
 	"slug": "outline-light",
-	"blockTypes": [ "core/button" ],
+	"blockTypes": [
+		"core/button"
+	],
 	"styles": {
-		"color": { "background": "transparent", "text": "var:preset|color|white" },
-		"border": { "color": "rgba(255,255,255,0.7)", "style": "solid", "width": "1px" },
-		"shadow": "none"
+		"color": {
+			"background": "transparent",
+			"text": "var:preset|color|white"
+		},
+		"border": {
+			"color": "rgba(255,255,255,0.7)",
+			"style": "solid",
+			"width": "2px"
+		}
 	}
 }

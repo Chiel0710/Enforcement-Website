@@ -1,13 +1,29 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"title": "Kaart met rand",
+	"title": "Kaart lichtgrijs",
 	"slug": "card-outline",
-	"blockTypes": [ "core/group", "core/column" ],
+	"blockTypes": [
+		"core/group",
+		"core/column"
+	],
 	"styles": {
-		"border": { "radius": "1.35rem", "color": "var:preset|color|grey-100", "style": "solid", "width": "1px" },
+		"color": {
+			"background": "var:preset|color|offwhite"
+		},
+		"border": {
+			"radius": "0.375rem",
+			"color": "rgba(0,0,100,0.1)",
+			"style": "solid",
+			"width": "1px"
+		},
 		"spacing": {
-			"padding": { "top": "1.5rem", "right": "1.5rem", "bottom": "1.5rem", "left": "1.5rem" }
+			"padding": {
+				"top": "1.5rem",
+				"right": "1.5rem",
+				"bottom": "1.5rem",
+				"left": "1.5rem"
+			}
 		}
 	}
 }
