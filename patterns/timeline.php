@@ -1,76 +1,84 @@
 <?php
 /**
- * Title: Werkwijze (tijdlijn)
+ * Title: Werkwijze
  * Slug: enforcement/timeline
  * Categories: enforcement
- * Keywords: werkwijze, stappen
- * Description: Genummerde stappen; de nummering past zich automatisch aan.
+ * Keywords: werkwijze, stappen, proces
+ * Description: Vier genummerde stappen.
  */
 ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"ef-section","backgroundColor":"grey-50","layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull ef-section has-grey-50-background-color has-background"><!-- wp:group {"align":"wide"} -->
-<div class="wp-block-group alignwide"><!-- wp:group {"className":"ef-measure"} -->
-<div class="wp-block-group ef-measure"><!-- wp:paragraph {"className":"ef-eyebrow"} -->
+<!-- wp:group {"tagName":"section","align":"full","className":"ef-section ef-werkwijze","backgroundColor":"offwhite","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull ef-section ef-werkwijze has-offwhite-background-color has-background"><!-- wp:group {"className":"ef-section-head","layout":{"type":"default"}} -->
+<div class="wp-block-group ef-section-head"><!-- wp:paragraph {"className":"ef-eyebrow"} -->
 <p class="ef-eyebrow">Werkwijze</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Werkwijze</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Van eerste kennismaking tot oplevering: Enforcement werkt volgens een vast, overzichtelijk proces.</p>
-<!-- /wp:paragraph --></div>
+<h2 class="wp-block-heading">Hoe wij te werk gaan</h2>
+<!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"ef-timeline","layout":{"type":"grid","columnCount":5,"minimumColumnWidth":"10rem"}} -->
-<div class="wp-block-group ef-timeline"><!-- wp:group -->
-<div class="wp-block-group"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Kennismaking</h3>
+<!-- wp:group {"className":"ef-steps","layout":{"type":"default"}} -->
+<div class="wp-block-group ef-steps"><!-- wp:group {"className":"ef-step","layout":{"type":"default"}} -->
+<div class="wp-block-group ef-step"><!-- wp:paragraph {"className":"ef-step-num"} -->
+<p class="ef-step-num">01</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"ef-step-body","layout":{"type":"default"}} -->
+<div class="wp-block-group ef-step-body"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Kennismaking &amp; intake</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>We bespreken uw vraagstuk, het project en de gewenste aanpak.</p>
+<p>We bespreken uw project, de risico's en uw wensen. U krijgt snel een helder beeld van wat er nodig is.</p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group -->
-<div class="wp-block-group"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Inventarisatie</h3>
+<!-- wp:group {"className":"ef-step","layout":{"type":"default"}} -->
+<div class="wp-block-group ef-step"><!-- wp:paragraph {"className":"ef-step-num"} -->
+<p class="ef-step-num">02</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"ef-step-body","layout":{"type":"default"}} -->
+<div class="wp-block-group ef-step-body"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Onderzoek &amp; rapportage</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>We brengen de situatie, risico's en het wettelijk kader in kaart.</p>
+<p>We voeren de inventarisatie of het onderzoek uit en leggen de resultaten vast in een begrijpelijk rapport met concreet advies.</p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group -->
-<div class="wp-block-group"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Advies</h3>
+<!-- wp:group {"className":"ef-step","layout":{"type":"default"}} -->
+<div class="wp-block-group ef-step"><!-- wp:paragraph {"className":"ef-step-num"} -->
+<p class="ef-step-num">03</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"ef-step-body","layout":{"type":"default"}} -->
+<div class="wp-block-group ef-step-body"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Advies &amp; voorbereiding</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>U ontvangt een concreet, onderbouwd advies met heldere vervolgstappen.</p>
+<p>We vertalen de bevindingen naar een veilige, uitvoerbare aanpak en helpen bij de benodigde meldingen en verplichtingen.</p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group -->
-<div class="wp-block-group"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Begeleiding</h3>
+<!-- wp:group {"className":"ef-step","layout":{"type":"default"}} -->
+<div class="wp-block-group ef-step"><!-- wp:paragraph {"className":"ef-step-num"} -->
+<p class="ef-step-num">04</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"ef-step-body","layout":{"type":"default"}} -->
+<div class="wp-block-group ef-step-body"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Begeleiding &amp; oplevering</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Waar gewenst begeleiden en houden wij toezicht tijdens de uitvoering.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group -->
-<div class="wp-block-group"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Oplevering</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Bij afronding ontvangt u een compleet en overdraagbaar dossier.</p>
+<p>Tijdens de uitvoering houden we toezicht op veiligheid en kwaliteit, tot een aantoonbaar correcte oplevering.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

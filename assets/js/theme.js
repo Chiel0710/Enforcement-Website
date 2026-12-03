@@ -168,3 +168,36 @@
 		spot.classList.remove( 'is-active' );
 	} );
 } )();
+
+/*
+ * Google Maps op de contactpagina pas laden na een klik, zodat Google zonder
+ * toestemming geen cookies plaatst. Zonder JavaScript opent de knop de kaart
+ * gewoon op Google Maps zelf.
+ */
+( function () {
+	document.addEventListener( 'click', function ( e ) {
+		var link = e.target.closest( '.ef-map-load a' );
+		if ( ! link ) {
+			return;
+		}
+		var map = link.closest( '.ef-map' );
+		var url;
+		try {
+			url = new URL( link.href );
+		} catch ( err ) {
+			return;
+		}
+		if ( ! map || url.hostname !== 'www.google.com' ) {
+			return;
+		}
+		e.preventDefault();
+		var address = url.searchParams.get( 'q' ) || '';
+		var frame = document.createElement( 'iframe' );
+		frame.src = 'https://www.google.com/maps?q=' + encodeURIComponent( address ) + '&output=embed';
+		frame.title = 'Kaart met locatie ' + address;
+		frame.loading = 'lazy';
+		frame.referrerPolicy = 'no-referrer-when-downgrade';
+		map.replaceChildren( frame );
+		map.classList.add( 'is-loaded' );
+	} );
+} )();

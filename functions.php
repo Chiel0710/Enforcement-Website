@@ -16,58 +16,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action(
 	'after_setup_theme',
 	static function () {
-		add_editor_style( array( 'assets/css/legacy.css', 'assets/css/theme.css' ) );
+		add_editor_style( 'assets/css/theme.css' );
 		add_post_type_support( 'page', 'excerpt' );
 	}
 );
 
-/**
- * Is deze pagina al omgebouwd naar de vormgeving van de HTML-site?
- * Zo niet, dan worden de tijdelijke stijlen van de vorige vormgeving geladen.
- * Pagina's worden hier toegevoegd naarmate ze zijn omgebouwd.
- */
-function enforcement_is_rebuilt_page() {
-	return is_front_page();
-}
-
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		$version = wp_get_theme()->get( 'Version' );
-		$deps    = array();
-
-		if ( ! enforcement_is_rebuilt_page() ) {
-			wp_enqueue_style(
-				'enforcement-legacy',
-				get_theme_file_uri( 'assets/css/legacy.css' ),
-				array(),
-				$version
-			);
-			wp_enqueue_script(
-				'enforcement-legacy',
-				get_theme_file_uri( 'assets/js/legacy.js' ),
-				array(),
-				$version,
-				array(
-					'in_footer' => true,
-					'strategy'  => 'defer',
-				)
-			);
-			$deps[] = 'enforcement-legacy';
-		}
-
+		// Versie = themaversie + bestandsdatum, zodat elke wijziging de cache ververst.
+		$asset_version = static function ( $file ) {
+			return wp_get_theme()->get( 'Version' ) . '.' . filemtime( get_theme_file_path( $file ) );
+		};
 		wp_enqueue_style(
 			'enforcement-theme',
 			get_theme_file_uri( 'assets/css/theme.css' ),
-			$deps,
-			$version
+			array(),
+			$asset_version( 'assets/css/theme.css' )
 		);
 
 		wp_enqueue_script(
 			'enforcement-theme',
 			get_theme_file_uri( 'assets/js/theme.js' ),
 			array(),
-			$version,
+			$asset_version( 'assets/js/theme.js' ),
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',
@@ -119,6 +91,21 @@ add_action(
 	'init',
 	static function () {
 		register_block_pattern_category( 'enforcement', array( 'label' => 'Enforcement' ) );
+	}
+);
+
+/**
+ * Geen automatische typografie: teksten blijven letterlijk zoals ingevoerd
+ * (rechte aanhalingstekens, gewoon streepje in "06 - 105 46 718"), net als
+ * op de HTML-site.
+ */
+add_filter( 'run_wptexturize', '__return_false' );
+
+/** Scheidingsteken in de paginatitel, zoals op de HTML-site ("Contact | ..."). */
+add_filter(
+	'document_title_separator',
+	static function () {
+		return '|';
 	}
 );
 
