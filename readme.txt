@@ -1,6 +1,6 @@
 === Enforcement ===
 
-Block theme voor Enforcement BV (omgezet vanaf de Next.js-site).
+Block theme voor Enforcement B.V. (omgezet vanaf de Next.js-site).
 
 == Bewerken ==
 * Teksten: Pagina's > pagina openen. Elke pagina begint met een navy hero
