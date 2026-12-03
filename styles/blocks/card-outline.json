@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Kaart met rand",
+	"slug": "card-outline",
+	"blockTypes": [ "core/group", "core/column" ],
+	"styles": {
+		"border": { "radius": "1.35rem", "color": "var:preset|color|grey-100", "style": "solid", "width": "1px" },
+		"spacing": {
+			"padding": { "top": "1.5rem", "right": "1.5rem", "bottom": "1.5rem", "left": "1.5rem" }
+		}
+	}
+}

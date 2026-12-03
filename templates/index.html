@@ -1,0 +1,51 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","theme":"enforcement"} /-->
+
+<!-- wp:group {"tagName":"main","className":"ef-main","layout":{"type":"default"}} -->
+<main class="wp-block-group ef-main"><!-- wp:group {"tagName":"section","align":"full","className":"ef-page-hero ef-eye","backgroundColor":"navy","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull ef-page-hero ef-eye has-navy-background-color has-background"><!-- wp:group {"align":"wide"} -->
+<div class="wp-block-group alignwide"><!-- wp:breadcrumbs {"separator":"›"} /-->
+
+<!-- wp:query-title {"type":"archive","level":1} /--></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","align":"full","className":"ef-section","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull ef-section"><!-- wp:query {"queryId":1,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"align":"wide"} -->
+<div class="wp-block-query alignwide"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"}} -->
+<!-- wp:group {"className":"is-style-card ef-card-link ef-project-card ef-news-card"} -->
+<div class="wp-block-group is-style-card ef-card-link ef-project-card ef-news-card"><!-- wp:post-featured-image {"aspectRatio":"16/9"} /-->
+
+<!-- wp:group {"className":"ef-photo ef-photo\u002d\u002d16-9 ef-news-photo"} -->
+<div class="wp-block-group ef-photo ef-photo--16-9 ef-news-photo"><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"ef_photo_label"}}}}} -->
+<p></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"ef-card-body"} -->
+<div class="wp-block-group ef-card-body"><!-- wp:post-date {"format":"j F Y"} /-->
+
+<!-- wp:post-title {"level":3,"isLink":true,"className":"ef-card-title"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":28} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Er zijn nog geen berichten geplaatst.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></section>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","theme":"enforcement"} /-->

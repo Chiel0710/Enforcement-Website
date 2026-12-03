@@ -1,0 +1,219 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "48rem",
+			"wideSize": "75rem"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": true,
+			"palette": [
+				{ "slug": "navy", "name": "Navy", "color": "#000064" },
+				{ "slug": "navy-800", "name": "Navy (hover)", "color": "#14147A" },
+				{ "slug": "navy-text", "name": "Navy tekst", "color": "#34345E" },
+				{ "slug": "lime", "name": "Lime", "color": "#7CB324" },
+				{ "slug": "lime-600", "name": "Lime (hover)", "color": "#6A9A1E" },
+				{ "slug": "lime-soft", "name": "Lime zacht", "color": "#EBF4DE" },
+				{ "slug": "white", "name": "Wit", "color": "#FFFFFF" },
+				{ "slug": "grey-50", "name": "Grijs 50", "color": "#F5F6F8" },
+				{ "slug": "grey-100", "name": "Grijs 100", "color": "#E9EBF0" }
+			],
+			"gradients": [
+				{
+					"slug": "navy-hero",
+					"name": "Navy hero",
+					"gradient": "linear-gradient(135deg, #000064 0%, #000050 55%, #14147A 100%)"
+				}
+			]
+		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{ "slug": "card", "name": "Kaart", "shadow": "0 8px 30px rgba(0, 0, 100, 0.08)" },
+				{ "slug": "card-hover", "name": "Kaart (hover)", "shadow": "0 12px 36px rgba(0, 0, 100, 0.14)" }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "em", "%", "vh", "vw" ],
+			"defaultSpacingSizes": false,
+			"spacingSizes": [
+				{ "slug": "20", "name": "XS", "size": "0.5rem" },
+				{ "slug": "30", "name": "S", "size": "1rem" },
+				{ "slug": "40", "name": "M", "size": "1.5rem" },
+				{ "slug": "50", "name": "L", "size": "2rem" },
+				{ "slug": "60", "name": "XL", "size": "3rem" },
+				{ "slug": "70", "name": "2XL", "size": "clamp(3rem, 6vw, 4rem)" },
+				{ "slug": "section", "name": "Sectie", "size": "clamp(6rem, 10vw, 8rem)" }
+			]
+		},
+		"typography": {
+			"fluid": false,
+			"defaultFontSizes": false,
+			"fontFamilies": [
+				{
+					"slug": "heading",
+					"name": "Manrope",
+					"fontFamily": "Manrope, ui-sans-serif, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Manrope",
+							"fontStyle": "normal",
+							"fontWeight": "200 800",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/manrope-latin-var.woff2" ]
+						}
+					]
+				},
+				{
+					"slug": "body",
+					"name": "Inter",
+					"fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/inter-latin-var.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "x-small", "name": "XS", "size": "0.75rem" },
+				{ "slug": "small", "name": "Klein", "size": "0.875rem" },
+				{ "slug": "medium", "name": "Normaal", "size": "1.125rem" },
+				{ "slug": "large", "name": "Groot", "size": "1.25rem" },
+				{ "slug": "x-large", "name": "Kop 2", "size": "clamp(1.9rem, 3.5vw, 2.75rem)" },
+				{ "slug": "xx-large", "name": "Kop 1", "size": "clamp(2.5rem, 5vw, 4.25rem)" },
+				{ "slug": "stat", "name": "Cijfer", "size": "clamp(2.75rem, 5vw, 3.75rem)" }
+			]
+		},
+		"blocks": {
+			"core/button": {
+				"border": { "radius": false }
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|white",
+			"text": "var:preset|color|navy-text"
+		},
+		"spacing": {
+			"blockGap": "1.25rem",
+			"padding": {
+				"left": "clamp(1.5rem, 4vw, 2.5rem)",
+				"right": "clamp(1.5rem, 4vw, 2.5rem)"
+			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|body",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.625"
+		},
+		"elements": {
+			"heading": {
+				"color": { "text": "var:preset|color|navy" },
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontWeight": "700",
+					"letterSpacing": "-0.025em",
+					"lineHeight": "1.25"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var:preset|font-size|xx-large",
+					"fontWeight": "800",
+					"lineHeight": "1.05"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-large",
+					"lineHeight": "1.2"
+				}
+			},
+			"h3": {
+				"typography": { "fontSize": "1.25rem", "lineHeight": "1.35" }
+			},
+			"h4": {
+				"typography": { "fontSize": "1.125rem", "fontWeight": "600" }
+			},
+			"link": {
+				"color": { "text": "var:preset|color|navy" },
+				"typography": { "textDecoration": "underline" },
+				":hover": {
+					"color": { "text": "var:preset|color|lime-600" }
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|lime",
+					"text": "var:preset|color|navy"
+				},
+				"border": { "radius": "9999px", "width": "1px", "style": "solid", "color": "transparent" },
+				"shadow": "var:preset|shadow|card",
+				"spacing": {
+					"padding": { "top": "0.8rem", "bottom": "0.8rem", "left": "1.5rem", "right": "1.5rem" }
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|body",
+					"fontSize": "var:preset|font-size|small",
+					"fontWeight": "600",
+					"lineHeight": "1.25",
+					"textDecoration": "none"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|lime-600",
+						"text": "var:preset|color|navy"
+					},
+					"shadow": "var:preset|shadow|card-hover"
+				},
+				":focus": {
+					"outline": { "color": "var:preset|color|lime", "offset": "3px", "style": "solid", "width": "2px" }
+				}
+			},
+			"caption": {
+				"typography": { "fontSize": "var:preset|font-size|small" }
+			}
+		},
+		"blocks": {
+			"core/paragraph": {
+				"typography": { "lineHeight": "1.625" }
+			},
+			"core/navigation": {
+				"typography": { "fontSize": "var:preset|font-size|small", "fontWeight": "500" }
+			},
+			"core/post-title": {
+				"elements": {
+					"link": { "typography": { "textDecoration": "none" } }
+				}
+			},
+			"core/details": {
+				"border": {
+					"bottom": { "color": "var:preset|color|grey-100", "style": "solid", "width": "1px" }
+				}
+			},
+			"core/separator": {
+				"color": { "text": "var:preset|color|grey-100" }
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "cta-band", "title": "CTA-band", "area": "uncategorized" }
+	],
+	"customTemplates": [
+		{ "name": "page-hero", "title": "Pagina met eigen hero", "postTypes": [ "page" ] }
+	]
+}

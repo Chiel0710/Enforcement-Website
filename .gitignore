@@ -1,0 +1,21 @@
+# Besturingssysteem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Build- en testbestanden
+node_modules/
+.playwright-mcp/
+*.log
+
+# Release-zips (maak je met git archive, zie README.md)
+*.zip
+
+# Geheimen horen nooit in het thema
+.env
+.env.*

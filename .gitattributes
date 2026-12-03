@@ -1,0 +1,12 @@
+# Overal LF-regeleinden, ook als er op Windows gewerkt wordt
+* text=auto eol=lf
+
+# Binaire bestanden
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.zip binary
+
+# Niet meenemen in de release-zip (git archive)
+.gitignore export-ignore
+.gitattributes export-ignore
