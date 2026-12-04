@@ -194,10 +194,30 @@
 		var address = url.searchParams.get( 'q' ) || '';
 		var frame = document.createElement( 'iframe' );
 		frame.src = 'https://www.google.com/maps?q=' + encodeURIComponent( address ) + '&output=embed';
-		frame.title = 'Kaart met locatie ' + address;
+		frame.title = ( 0 === ( document.documentElement.lang || '' ).indexOf( 'en' ) ? 'Map showing the location ' : 'Kaart met locatie ' ) + address;
 		frame.loading = 'lazy';
 		frame.referrerPolicy = 'no-referrer-when-downgrade';
 		map.replaceChildren( frame );
 		map.classList.add( 'is-loaded' );
 	} );
 } )();
+
+/**
+ * Taalwisselaar ook onderaan het mobiele menu (zoals de HTML-site): de
+ * vlaggen uit de kop worden gekopieerd naar het menu-overlay.
+ */
+( function () {
+	var header = document.querySelector( '.ef-site-header' );
+	if ( ! header ) {
+		return;
+	}
+	var flags = header.querySelector( '.ef-lang' );
+	var target = header.querySelector( '.wp-block-navigation__responsive-container-content' );
+	if ( ! flags || ! target ) {
+		return;
+	}
+	var copy = flags.cloneNode( true );
+	copy.removeAttribute( 'id' );
+	copy.classList.add( 'ef-lang--menu' );
+	target.appendChild( copy );
+}() );

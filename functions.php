@@ -173,3 +173,51 @@ add_action(
 		);
 	}
 );
+
+/**
+ * Tweetaligheid (Polylang).
+ *
+ * Polylang (gratis) vertaalt geen template parts in een block theme. Daarom
+ * kiest het thema per taal een eigen part: op Engelse pagina's wordt
+ * "header" vervangen door "header-en", "footer" door "footer-en", enz.,
+ * mits dat part bestaat. Beide versies zijn te bewerken in de Site Editor.
+ */
+function enforcement_current_language() {
+	return function_exists( 'pll_current_language' ) ? (string) pll_current_language( 'slug' ) : '';
+}
+
+add_filter(
+	'render_block_data',
+	static function ( $block ) {
+		if ( 'core/template-part' !== ( $block['blockName'] ?? '' ) || empty( $block['attrs']['slug'] ) ) {
+			return $block;
+		}
+		$lang = enforcement_current_language();
+		if ( '' === $lang || 'nl' === $lang ) {
+			return $block;
+		}
+		$slug   = $block['attrs']['slug'] . '-' . $lang;
+		$exists = get_block_template( get_stylesheet() . '//' . $slug, 'wp_template_part' );
+		if ( $exists ) {
+			$block['attrs']['slug'] = $slug;
+		}
+		return $block;
+	}
+);
+
+/** Vlaggen van de HTML-site (30×20 SVG) in plaats van de Polylang-vlaggen. */
+add_filter(
+	'pll_custom_flag',
+	static function ( $flag, $code ) {
+		if ( ! in_array( $code, array( 'nl', 'gb' ), true ) ) {
+			return $flag;
+		}
+		return array(
+			'url'    => get_theme_file_uri( 'assets/flags/' . $code . '.svg' ),
+			'width'  => 30,
+			'height' => 20,
+		);
+	},
+	10,
+	2
+);

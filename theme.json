@@ -174,7 +174,7 @@
 					"fontSize": "0.8125rem",
 					"fontWeight": "600",
 					"letterSpacing": "0.025em",
-					"lineHeight": "1.25",
+					"lineHeight": "1.5",
 					"textDecoration": "none",
 					"textTransform": "uppercase"
 				},
@@ -214,7 +214,11 @@
 	},
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },
-		{ "name": "footer", "title": "Footer", "area": "footer" }
+		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "header-en", "title": "Header (English)", "area": "header" },
+		{ "name": "footer-en", "title": "Footer (English)", "area": "footer" },
+		{ "name": "content-404", "title": "404-inhoud", "area": "uncategorized" },
+		{ "name": "content-404-en", "title": "404 content (English)", "area": "uncategorized" }
 	],
 	"customTemplates": [
 		{ "name": "page-hero", "title": "Pagina met eigen hero", "postTypes": [ "page" ] }
